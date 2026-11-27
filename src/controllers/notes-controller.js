@@ -27,6 +27,7 @@ export async function list(req, res) {
     if (!["true", "false"].includes(req.query.untagged))
       throw new ApiError(400, "untagged harus true/false.");
     if (req.query.untagged === "true") filter.tagId = null;
+    else if (!req.query.tagId) filter.tagId = { $ne: null };
   }
   if (req.query.understanding) {
     if (

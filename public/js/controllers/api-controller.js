@@ -147,8 +147,18 @@ export function handleApiForm(form) {
             : draftKey(form.dataset.id),
         );
       } catch {}
-      await refreshState();
-      toast("Catatan tersimpan di MongoDB.");
+      const index = db.notes.findIndex((item) => item.id === note.id);
+      if (index < 0) db.notes.unshift(note);
+      else db.notes[index] = note;
+      if (finish) db.session = null;
+      else form.dataset.id = note.id;
+      let message = "Catatan tersimpan di MongoDB.";
+      try {
+        await refreshState();
+      } catch {
+        message += " Data lain gagal dimuat ulang. Muat ulang halaman untuk menyegarkan.";
+      }
+      toast(message);
       go("notes" + (note.tagId ? "/" + note.tagId : ""));
     } else if (form.id === "learn-form") await startApiSession(data);
     else if (form.id === "path-form") {
