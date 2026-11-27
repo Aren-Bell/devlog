@@ -753,6 +753,8 @@ body.dark .error {
 }
 @media (max-width: 680px) {
   .sidebar {
+    backdrop-filter: none;
+    background: var(--paper);
     position: sticky;
     top: 0;
     inset: auto;
