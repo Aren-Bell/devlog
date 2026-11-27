@@ -1,4 +1,6 @@
 import { CalendarEvent } from "../models/index.js";
+import { searchFilter } from "../utils/search.js";
+import { dateFilter, listSort } from "../utils/list-query.js";
 import {
   fields,
   found,
@@ -34,18 +36,19 @@ export async function create(req, res) {
   );
 }
 export async function list(req, res) {
-  queryKeys(req.query, ["month", "type"]);
-  const filter = {};
+  queryKeys(req.query, ["month", "type", "search", "from", "to", "sort"]);
+  const filter = { ...searchFilter(req.query.search, ["title", "description"]), ...dateFilter(req.query, "date") };
   if (req.query.month) {
     const { start, end } = monthRange(req.query.month);
-    filter.date = { $gte: start, $lt: end };
+    filter.date = { ...filter.date, $gte: filter.date?.$gte > start ? filter.date.$gte : start, $lt: end };
   }
   if (req.query.type) {
     if (!["schedule", "deadline"].includes(req.query.type))
       throw new ApiError(400, "Jenis event tidak valid.");
     filter.type = req.query.type;
   }
-  success(res, await CalendarEvent.find(filter).sort({ date: 1 }));
+  const sort = listSort(req.query.sort, "date", 1);
+  success(res, await CalendarEvent.find(filter).sort(sort));
 }
 export async function detail(req, res) {
   success(res, await found(CalendarEvent, req.params.id));

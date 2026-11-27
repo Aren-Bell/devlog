@@ -1,5 +1,6 @@
 import { $, esc, db, main, heading, button, modal, empty } from "../shared.js";
 import { calendar } from "../services/calendar.js";
+import { searchForm, bindSearch, matchesSearch, filterList } from "../services/search.js";
 export function eventForm(id) {
   let e = db.events.find((e) => e.id === id) || {};
   modal(
@@ -36,17 +37,17 @@ ${esc(e.description)}</textarea>
       </form>`,
   );
 }
-export function eventsPage() {
+export function eventsPage(query = "", results = null, filters = {}) {
   main.innerHTML =
     heading(
       "Jadwal & tenggat",
       "Rencanakan satu sesi, atau beri dirimu target.",
       button("＋ Tambah jadwal", "event-new", "primary"),
     ) +
+    searchForm("Cari jadwal berdasarkan judul atau keterangan", query, "events", filters) +
     /* HTML */ `<section class="panel">
       ${
-        [...db.events]
-          .sort((a, b) => a.date.localeCompare(b.date))
+        [...(results ?? filterList(db.events, {}, "date"))]
           .map(
             (e) =>
               /* HTML */ `<div class="deadline-row">
@@ -67,8 +68,12 @@ export function eventsPage() {
           )
           .join("") ||
         empty(
-          "Belum ada jadwal. Tambahkan rencana untuk sesi belajarmu berikutnya.",
+          results !== null ? "Tidak ada jadwal yang cocok. Coba kata kunci lain." : "Belum ada jadwal. Tambahkan rencana untuk sesi belajarmu berikutnya.",
         )
       }
     </section>`;
+  bindSearch(async (search, request, filters) => request
+    ? request("/events?" + new URLSearchParams({ search, ...filters }))
+    : filterList(db.events.filter((event) => matchesSearch(search, [event.title, event.description])), filters, "date"),
+  (search, found, filters) => eventsPage(search, found, filters));
 }

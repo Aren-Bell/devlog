@@ -1,4 +1,6 @@
 import { Note } from "../models/index.js";
+import { searchFilter } from "../utils/search.js";
+import { dateFilter, listSort } from "../utils/list-query.js";
 import {
   fields,
   found,
@@ -18,8 +20,8 @@ export async function create(req, res) {
   );
 }
 export async function list(req, res) {
-  queryKeys(req.query, ["tagId", "untagged", "understanding"]);
-  const filter = {};
+  queryKeys(req.query, ["tagId", "untagged", "understanding", "search", "from", "to", "sort"]);
+  const filter = { ...searchFilter(req.query.search, ["title", "content"]), ...dateFilter(req.query, "studyDate") };
   if (req.query.tagId && req.query.untagged === "true")
     throw new ApiError(400, "Filter tagId dan untagged bertentangan.");
   if (req.query.tagId) filter.tagId = id(req.query.tagId);
@@ -38,7 +40,8 @@ export async function list(req, res) {
       throw new ApiError(400, "Status tidak valid.");
     filter.understanding = req.query.understanding;
   }
-  success(res, await Note.find(filter).sort({ studyDate: -1, createdAt: -1 }));
+  const sort = listSort(req.query.sort, "studyDate");
+  success(res, await Note.find(filter).sort(sort));
 }
 export async function detail(req, res) {
   success(res, await found(Note, req.params.id));

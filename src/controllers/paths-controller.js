@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import { listSort } from "../utils/list-query.js";
+import { searchFilter } from "../utils/search.js";
 import { LearningPath, Tag, Note, StudySession } from "../models/index.js";
 import {
   ApiError,
@@ -55,15 +57,24 @@ export async function create(req, res) {
   success(res, path, "Path dibuat", 201);
 }
 export async function list(req, res) {
-  queryKeys(req.query, ["type"]);
+  queryKeys(req.query, ["type", "search", "origin", "sort"]);
   const type = req.query.type || "personal";
   if (!["template", "personal"].includes(type))
     throw new ApiError(400, "type harus template atau personal.");
+  const origin = req.query.origin;
+  if (origin && !["custom", "builtin"].includes(origin))
+    throw new ApiError(400, "Asal path tidak valid.");
+  const originFilter = origin === "custom"
+    ? type === "template" ? { _id: { $in: [] } } : { sourceTemplateId: null }
+    : origin === "builtin" && type === "personal" ? { sourceTemplateId: { $ne: null } } : {};
+  const sort = listSort(req.query.sort, "createdAt");
   success(
     res,
-    await LearningPath.find({ isTemplate: type === "template" }).sort({
-      createdAt: -1,
-    }),
+    await LearningPath.find({
+      isTemplate: type === "template",
+      ...originFilter,
+      ...searchFilter(req.query.search, ["title", "description", "steps.title", "steps.goal"]),
+    }).sort(sort),
   );
 }
 export async function detail(req, res) {

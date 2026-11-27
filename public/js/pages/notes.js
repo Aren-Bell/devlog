@@ -1,4 +1,5 @@
 import { apiEnabled } from "../services/storage.js";
+import { searchForm, bindSearch, matchesSearch, filterList } from "../services/search.js";
 import {
   $,
   esc,
@@ -28,15 +29,18 @@ export function noteCard(n) {
     </div>
   </button>`;
 }
-export function notesPage(folder) {
-  let list = db.notes.filter((n) => (folder ? n.tagId === folder : !n.tagId));
+export function notesPage(folder, query = "", results = null, filters = {}) {
+  let list = results ?? db.notes.filter((n) => (folder ? n.tagId === folder : !n.tagId));
   main.innerHTML =
     heading(
       folder ? tagName(folder) : "Catatan",
       "Hal yang dipelajari, disimpan dengan caramu.",
       button("＋ Tambah catatan", "new", "primary"),
     ) +
-    (folder
+    searchForm("Cari catatan berdasarkan judul atau isi", query, "notes", filters) +
+    (results !== null
+      ? `<div class="section-head"><h2>Hasil pencarian</h2><span class="count">${list.length} catatan</span></div>`
+      : folder
       ? /* HTML */ `<div class="toolbar">
           <a href="#notes">‹ Semua folder</a
           >${button("Hapus folder", "delete-tag:" + folder, "quiet")}
@@ -71,8 +75,16 @@ export function notesPage(folder) {
             <span class="count">${list.length} catatan</span>
           </div>`) +
     /* HTML */ `<div class="cards">
-      ${list.map(noteCard).join("") || empty("Belum ada catatan di sini.")}
+      ${list.map(noteCard).join("") || empty(results !== null ? "Tidak ada catatan yang cocok. Coba kata kunci lain." : "Belum ada catatan di sini.")}
     </div>`;
+  bindSearch(async (search, request, filters) => {
+    if (request) {
+      const params = new URLSearchParams({ search, ...filters });
+      if (folder) params.set("tagId", folder);
+      return request("/notes?" + params);
+    }
+    return filterList(db.notes.filter((note) => (!folder || note.tagId === folder) && matchesSearch(search, [note.title, note.content])), filters, "studyDate");
+  }, (search, found, filters) => notesPage(folder, search, found, filters));
 }
 export function tagOptions(id) {
   return /* HTML */ `<option value="">Tanpa folder</option>

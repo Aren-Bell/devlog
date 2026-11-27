@@ -11,21 +11,25 @@ import {
   empty,
 } from "../shared.js";
 import { template } from "../data/backend-path.js";
-export function pathsPage() {
+import { searchForm, bindSearch, matchesSearch, filterList } from "../services/search.js";
+export function pathsPage(query = "", results = null, filters = {}) {
+  const personal = results?.personal ?? db.paths;
+  const showTemplate = !results || results.templates.some((path) => path.id === template.id);
   main.innerHTML =
     heading(
       "Learning path",
       "Pilih arah belajarmu. Jalani dengan ritmemu.",
       button("＋ Buat path", "path-new", "primary"),
     ) +
+    searchForm("Cari path berdasarkan nama, deskripsi, atau langkah", query, "paths", filters) +
     /* HTML */ `<h2>Path yang kamu jalani</h2>
       <div class="cards section-space">
         ${
-          db.paths
+          personal
             .map(
               (p) =>
                 /* HTML */ `<section class="panel path-card">
-                  <span class="tag">Path pribadi</span>
+                  <span class="tag">${p.sourceTemplateId ? "Path bawaan" : "Path pribadi"}</span>
                   <h2>${esc(p.title)}</h2>
                   <p>${esc(p.description)}</p>
                   <progress
@@ -43,15 +47,15 @@ export function pathsPage() {
             )
             .join("") ||
           empty(
-            "Belum mengikuti path. Mulai dari Backend Basic atau buat urutan belajarmu sendiri.",
+            results !== null ? "Tidak ada path yang cocok." : "Belum mengikuti path. Mulai dari Backend Basic atau buat urutan belajarmu sendiri.",
           )
         }
       </div>
       <div class="section-head section-space">
         <h2>Jelajahi path</h2>
-        <span class="count">1 path tersedia</span>
+        <span class="count">${showTemplate ? 1 : 0} path tersedia</span>
       </div>
-      <section class="panel path-card">
+      ${showTemplate ? `<section class="panel path-card">
         <span class="tag">Path bawaan</span>
         <h2>Backend Basic</h2>
         <p>${template.description}</p>
@@ -59,7 +63,16 @@ export function pathsPage() {
           <span class="meta">7 langkah · JavaScript, Express, MongoDB</span
           >${button(db.paths.some((p) => p.sourceTemplateId === template.id) ? "Buka path" : "Mulai belajar", "follow", "primary")}
         </div>
-      </section>`;
+      </section>` : empty("Tidak ada template path yang cocok.")}`;
+  bindSearch(async (search, request, filters) => {
+    if (request) {
+      const [personal, templates] = await Promise.all(["personal", "template"].map((type) =>
+        request("/paths?" + new URLSearchParams({ search, type, ...filters }))));
+      return { personal, templates };
+    }
+    const matches = (path) => matchesSearch(search, [path.title, path.description, ...path.steps.flatMap((step) => [step.title, step.goal])]);
+    return { personal: filterList(db.paths.filter(matches), filters), templates: filterList([{ ...template, isTemplate: true }].filter(matches), filters) };
+  }, (search, found, filters) => pathsPage(search, found, filters));
 }
 export function pathDetail(id) {
   const p = db.paths.find((p) => p.id === id);
