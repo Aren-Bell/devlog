@@ -5,6 +5,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "seed:demo": "node src/scripts/seed-demo.js",
+    "test:demo": "node --test tests/sample-data.test.js",
     "test": "node tests/storage-regression.cjs && node --test tests/validation.test.js",
     "test:api": "node tests/api.integration.test.js",
     "test:postman": "node tests/postman.integration.js"

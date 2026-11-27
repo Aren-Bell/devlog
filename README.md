@@ -32,7 +32,7 @@ Cara memakai pencarian dan parameter API tersedia di [Pencarian](#pencarian).
 | Vercel | Hosting UI dan backend Express |
 | Supertest dan Newman | Dependencies development untuk pengujian lokal |
 
-Versi dependency terpasang dicatat dalam `package-lock.json`. Berkas pengujian otomatis dan workflow disimpan lokal. Collection Postman tersedia di [`postman/DevLog.postman_collection.json`](postman/DevLog.postman_collection.json), beserta ringkasan hasil pengujian di [`postman/verification-summary.json`](postman/verification-summary.json).
+Versi dependency terpasang dicatat dalam `package-lock.json`. Sebagian pengujian otomatis dan workflow disimpan lokal; pengujian dataset dummy tersedia melalui `npm run test:demo`. Collection Postman tersedia di [`postman/DevLog.postman_collection.json`](postman/DevLog.postman_collection.json), beserta ringkasan hasil pengujian di [`postman/verification-summary.json`](postman/verification-summary.json).
 
 Untuk menguji API, import collection ke Postman dan atur variabel `baseUrl` (default `http://127.0.0.1:3000/api`). Jalankan server menggunakan database pengujian terpisah, pastikan tidak ada sesi aktif, lalu jalankan collection melalui Collection Runner. Collection membuat, mengubah, dan menghapus data uji; sebagian data hasil sesi dan path dipertahankan untuk demonstrasi. Ringkasan hasil yang disertakan berasal dari pengujian pada 27 November 2026.
 
@@ -185,6 +185,6 @@ Di UI, tekan ikon filter, tentukan pilihan, lalu tekan Terapkan. Titik pada ikon
 
 ## Data dummy untuk demonstrasi
 
-Jalankan `npm run seed:demo` untuk menambahkan 18 catatan, 3 path pribadi, 12 jadwal/tenggat, dan 6 folder ke database yang dikonfigurasi di environment. Semua judul diberi awalan `Contoh:`. Tersedia ketiga status pemahaman, catatan tanpa folder, progres path yang bervariasi, serta tanggal lampau, hari ini, dan mendatang. Data yang sudah ada tidak diubah; ID tetap mencegah duplikasi saat dijalankan ulang. Proses memakai transaksi MongoDB.
+Jalankan `npm run seed:demo` untuk menambahkan 18 catatan, 3 path pribadi, 12 jadwal/tenggat, dan 6 folder ke database yang dikonfigurasi di environment. Semua judul diberi awalan `Contoh:`. Tersedia ketiga status pemahaman, catatan tanpa folder, progres path yang bervariasi, serta tanggal lampau, hari ini, dan mendatang. Data yang sudah ada tidak diubah; ID tetap mencegah duplikasi saat dijalankan ulang. Proses memakai transaksi MongoDB. Jalankan `npm run test:demo` untuk memvalidasi dataset tanpa mengakses database.
 
 Untuk preview tanpa API, tombol Muat contoh menambahkan dataset yang sama ke penyimpanan browser. Data dummy tidak otomatis dibuat saat deployment atau server dinyalakan.
