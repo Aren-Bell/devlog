@@ -61,15 +61,6 @@ export function initializeRuntime() {
     render();
     main.focus();
   });
-  $("#theme").onclick = () => {
-    document.body.classList.toggle("dark");
-    localStorage.setItem(
-      "devlog-theme",
-      document.body.classList.contains("dark") ? "dark" : "light",
-    );
-  };
-  if (localStorage.getItem("devlog-theme") === "dark")
-    document.body.classList.add("dark");
   if (apiEnabled) {
     $("#sample").hidden = true;
   }

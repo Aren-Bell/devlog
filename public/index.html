@@ -4,9 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>DevLog — Ruang belajar pribadi</title>
-    <meta name="theme-color" content="#314b29" />
+    <meta name="theme-color" content="#e8edf8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./css/style.css" />
+    <script defer src="./js/theme.js"></script>
+    <script defer src="./js/refraction.js"></script>
     <script src="./config.js"></script>
     <script type="module" src="./js/app.js"></script>
   </head>
@@ -19,7 +21,7 @@
         ></a
       >
       <div class="nav-label">Ruang belajarmu</div>
-      <nav aria-label="Navigasi utama">
+      <nav data-refract data-refract-blur="7" data-refract-dispersion="0" aria-label="Navigasi utama">
         <a href="#dashboard" data-nav="dashboard">◫ <span>Dashboard</span></a
         ><a href="#notes" data-nav="notes">▤ <span>Catatan</span></a
         ><a href="#paths" data-nav="paths">⌘ <span>Learning path</span></a
@@ -44,7 +46,7 @@
         DevLog <span>Ruang kecil untuk proses yang panjang.</span>
       </footer>
     </div>
-    <dialog id="dialog"><div id="dialog-body"></div></dialog>
+    <dialog data-refract data-refract-dispersion="0" id="dialog"><div id="dialog-body"></div></dialog>
     <div id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
