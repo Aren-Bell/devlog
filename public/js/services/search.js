@@ -24,7 +24,7 @@ export function searchForm(label, query, resource, filters = {}) {
     </div>
     <div id="search-filter-popup" class="search-filter-popup" popover role="dialog" aria-labelledby="filter-heading">
       <div class="section-head"><h2 id="filter-heading">Filter & urutan</h2><button type="button" popovertarget="search-filter-popup" popovertargetaction="hide" aria-label="Tutup filter">Tutup</button></div>
-      <div class="search-filters">${options}${dates}${select("sort", "Urutkan", [["", resource === "events" ? "Tanggal terdekat" : "Terbaru"], [resource === "events" ? "newest" : "oldest", resource === "events" ? "Tanggal terjauh" : "Terlama"], ["title", "Judul A–Z"]])}</div>
+      <div class="search-filters">${options}${select("sort", "Urutkan", [["", resource === "events" ? "Tanggal terdekat" : "Terbaru"], [resource === "events" ? "newest" : "oldest", resource === "events" ? "Tanggal terjauh" : "Terlama"], ["title", "Judul A–Z"]])}${dates}</div>
       <p id="filter-error" class="error" role="alert"></p>
       <div class="form-actions"><button type="reset">Reset</button><button type="submit" class="primary">Terapkan</button></div>
     </div>
