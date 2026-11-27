@@ -1,14 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 :root {
-  --bg: #f5f6f2;
-  --paper: #fff;
-  --text: #243c34;
-  --muted: #65736a;
-  --line: #dce2da;
-  --accent: #226548;
-  --soft: #e9f0e5;
-  --glass: #ffffffbb;
-  --input: #8b978d;
+  --bg: #dde5cd;
+  --paper: #f5f8ed;
+  --text: #263625;
+  --muted: #53614c;
+  --line: #70845d55;
+  --accent: #3b5626;
+  --soft: #d8e6ba;
+  --glass: #f7faee91;
+  --tile: #f7faef9c;
+  --edge: #ffffffba;
+  --input: #78866a;
+  --shadow: 0 14px 38px #3448210d, inset 0 1px 0 #ffffffd9, inset 0 -1px 0 #64784514;
+  --history: #667064;
+  --deadline: #b43636;
+  --schedule: #3d6839;
 }
 * {
   box-sizing: border-box;
@@ -16,21 +22,31 @@
 body {
   margin: 0;
   background: var(--bg);
+  background-image: radial-gradient(ellipse at 96% 0%, #abc76d77, transparent 48%), radial-gradient(ellipse at 5% 80%, #74935638, transparent 50%), linear-gradient(135deg, #eaf0dd, #d5dfc1);
+  background-attachment: fixed;
   color: var(--text);
   font:
     14px "DM Sans",
     sans-serif;
 }
 body.dark {
-  --bg: #18241e;
-  --paper: #233129;
-  --text: #ecf1e9;
-  --muted: #bbc8bd;
-  --line: #435548;
-  --accent: #acdab8;
-  --soft: #344a39;
-  --glass: #26392bd9;
-  --input: #829989;
+  color-scheme: dark;
+  --bg: #172019;
+  --paper: #263327;
+  --text: #edf3df;
+  --muted: #bac5ac;
+  --line: #c6dfa34a;
+  --accent: #d0e6a0;
+  --soft: #405332;
+  --glass: #243225b8;
+  --tile: #34432bc2;
+  --edge: #d9eccd36;
+  --input: #8e9d80;
+  --shadow: 0 14px 38px #00000024, inset 0 1px 0 #e4efcb26, inset 0 -1px 0 #00000033;
+  --history: #aab5a3;
+  --deadline: #ff9e95;
+  --schedule: #b3d986;
+  background-image: radial-gradient(ellipse at 96% 0%, #647d3266, transparent 48%), radial-gradient(ellipse at 5% 80%, #4c663333, transparent 50%), linear-gradient(135deg, #1e2b20, #121a15);
 }
 button,
 input,
@@ -62,13 +78,14 @@ a {
 }
 button {
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
+  border-radius: 14px;
+  background: var(--tile);
   color: var(--text);
   padding: 11px 17px;
   min-height: 44px;
   transition:
     background 0.16s,
+    box-shadow 0.16s,
     transform 0.16s;
 }
 button:hover {
@@ -100,9 +117,11 @@ a:hover {
   width: 216px;
   padding: 26px 18px;
   background: var(--glass);
-  backdrop-filter: blur(22px);
-  border: 1px solid #ffffff99;
-  border-radius: 22px;
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
   display: flex;
   flex-direction: column;
 }
@@ -116,11 +135,10 @@ a:hover {
   letter-spacing: -1.3px;
 }
 .brandmark {
-  background: var(--accent);
-  color: var(--bg);
-  font-size: 23px;
-  padding: 1px 9px 5px;
-  border-radius: 10px;
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 }
 .brand-dot {
   color: #82987c;
@@ -147,12 +165,21 @@ nav a span {
   font-size: 13px;
 }
 nav a.active {
-  background: var(--soft);
+  background: var(--tile);
+  box-shadow: var(--shadow);
   color: var(--accent);
   font-weight: 700;
 }
 .side-bottom {
   margin-top: auto;
+}
+.sidebar-tools {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+}
+.sidebar-tools button {
+  text-align: left;
 }
 .side-bottom p {
   font:
@@ -189,28 +216,8 @@ small {
 }
 .workspace {
   margin-left: 250px;
-  padding: 0 42px;
+  padding: 12px 42px 0;
   max-width: 1700px;
-}
-.topbar {
-  height: 85px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-}
-.topbar > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.local-label {
-  font-size: 11px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 5px 8px;
 }
 .quiet {
   background: transparent;
@@ -262,8 +269,11 @@ h3 {
 }
 .primary {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--paper);
   border-color: var(--accent);
+}
+body.dark .primary {
+  color: #25351f;
 }
 .primary:hover {
   filter: brightness(0.92);
@@ -275,9 +285,12 @@ h3 {
   gap: 24px;
 }
 .panel {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
   padding: 26px;
 }
 .section-head {
@@ -297,7 +310,14 @@ h3 {
 .calendar-controls {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.month-navigation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 .calendar-controls button {
   padding: 5px 10px;
@@ -305,7 +325,13 @@ h3 {
 .month-title {
   font-size: 14px;
   font-weight: 600;
-  margin-right: auto;
+  margin-right: 6px;
+}
+.calendar-controls .month-arrow {
+  min-width: 44px;
+  padding: 5px;
+  font-size: 21px;
+  line-height: 1;
 }
 .weekdays,
 .days {
@@ -323,43 +349,79 @@ h3 {
   border: 0;
   position: relative;
   padding: 8px 0;
-  min-height: 47px;
+  min-height: 52px;
   font-size: 12px;
   background: transparent;
+}
+.day.past {
+  color: var(--history);
 }
 .day.today {
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 .day.selected {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--tile);
+  color: var(--text);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--accent);
 }
-.day .dot {
-  display: block;
-  width: 4px;
-  height: 4px;
-  background: currentColor;
+.day-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 8px;
+  margin-top: 4px;
+}
+.dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  margin: 3px auto 0;
+}
+.dot.history {
+  background: var(--history);
+  height: 4px;
+  width: 8px;
+  border-radius: 2px;
+}
+.dot.schedule {
+  background: var(--schedule);
+}
+.dot.deadline {
+  background: var(--deadline);
+  border-radius: 1px;
+  transform: rotate(45deg);
 }
 .calendar-legend {
   display: flex;
   gap: 16px;
-  font-size: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
   color: var(--muted);
   padding: 22px 0;
-  border-bottom: 1px solid var(--line);
 }
-.calendar-legend i {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 50%;
-  margin-right: 5px;
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .day-agenda {
-  padding-top: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+}
+.agenda-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 14px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.agenda-item p {
+  margin: 5px 0 0;
 }
 .day-agenda p {
   font-size: 12px;
@@ -369,20 +431,26 @@ h3 {
 .right-stack {
   display: grid;
   gap: 22px;
-  grid-template-rows: auto 1fr;
+  align-content: start;
+  grid-template-rows: auto auto;
 }
 .activity {
   display: block;
   text-align: left;
   width: 100%;
-  border: 0;
-  border-radius: 0;
-  border-top: 1px solid var(--line);
-  background: transparent;
-  padding: 17px 0;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
 }
-.activity:first-of-type {
-  border-top: 0;
+.activity:hover,
+.note-card:hover,
+.folder:hover {
+  transform: translateY(-2px);
+  background: var(--paper);
 }
 .activity-title {
   display: flex;
@@ -410,15 +478,18 @@ h3 {
   background: var(--soft);
   color: var(--accent);
   font-size: 10px;
-  border-radius: 5px;
+  border-radius: 8px;
   padding: 5px 8px;
 }
 .deadline-row {
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 18px;
+  background: var(--tile);
+  box-shadow: var(--shadow);
 }
 .deadline-date {
   min-width: 43px;
@@ -427,6 +498,7 @@ h3 {
   border-radius: 9px;
   padding: 8px;
   font-size: 17px;
+  color: var(--deadline);
 }
 .deadline-date small {
   font-size: 9px;
@@ -446,8 +518,12 @@ h3 {
   align-items: center;
   justify-content: space-between;
   margin: 24px 0;
-  background: var(--soft);
-  border-radius: 15px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
   padding: 22px 25px;
   gap: 20px;
 }
@@ -475,8 +551,12 @@ h3 {
 .folder {
   text-align: left;
   padding: 24px;
-  border-radius: 14px;
-  background: var(--paper);
+  border-radius: 20px;
+  background: var(--glass);
+  border-color: var(--edge);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 .folder-icon {
   font-size: 28px;
@@ -540,7 +620,7 @@ select,
 textarea {
   width: 100%;
   border: 1px solid var(--input);
-  background: var(--paper);
+  background: var(--tile);
   color: var(--text);
   border-radius: 9px;
   padding: 12px;
@@ -599,8 +679,11 @@ progress {
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 21px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 18px;
+  margin-top: 12px;
+  border-radius: 18px;
+  background: var(--tile);
+  box-shadow: var(--shadow);
 }
 .step input {
   width: 20px;
@@ -639,7 +722,8 @@ progress {
   line-height: 1.9;
 }
 .notice {
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
   padding: 12px 17px;
   background: var(--soft);
   font-size: 12px;
@@ -657,10 +741,13 @@ footer {
   border-top: 1px solid var(--line);
 }
 dialog {
-  background: var(--paper);
+  background: var(--glass);
+  backdrop-filter: blur(30px) saturate(130%);
+  -webkit-backdrop-filter: blur(30px) saturate(130%);
+  box-shadow: var(--shadow), 0 24px 80px #13270e33;
   color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 28px;
   padding: 30px;
   width: min(560px, calc(100% - 28px));
   max-height: 85vh;
@@ -735,7 +822,7 @@ body.dark .error {
   }
   .workspace {
     margin-left: 210px;
-    padding: 0 24px;
+    padding: 12px 24px 0;
   }
   .dashboard-grid {
     grid-template-columns: 1fr;
@@ -754,7 +841,8 @@ body.dark .error {
 @media (max-width: 680px) {
   .sidebar {
     backdrop-filter: none;
-    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    background: var(--glass);
     position: sticky;
     top: 0;
     inset: auto;
@@ -768,7 +856,27 @@ body.dark .error {
     font-size: 21px;
   }
   .brandmark {
-    font-size: 18px;
+    width: 34px;
+    height: 34px;
+  }
+  .sidebar-tools {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    display: flex;
+    margin: 0;
+    gap: 4px;
+  }
+  #theme span {
+    display: none;
+  }
+  #theme {
+    min-width: 44px;
+    text-align: center;
+  }
+  #sample {
+    font-size: 11px;
+    padding-inline: 8px;
   }
   .nav-label,
   .side-bottom {
@@ -783,7 +891,9 @@ body.dark .error {
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     background: var(--glass);
     backdrop-filter: blur(22px);
-    border-top: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--edge);
+    box-shadow: var(--shadow);
     display: flex;
     gap: 4px;
     margin-top: 0;
@@ -803,12 +913,6 @@ body.dark .error {
   .workspace {
     margin: 0;
     padding: 0 18px calc(100px + env(safe-area-inset-bottom));
-  }
-  .topbar {
-    height: 62px;
-  }
-  .local-label {
-    display: none;
   }
   .intro {
     align-items: start;
@@ -886,9 +990,6 @@ body.dark .error {
   .action-bar .actions {
     grid-template-columns: 1fr;
   }
-  .topbar > span {
-    font-size: 10px;
-  }
   footer span {
     max-width: 160px;
     text-align: right;
@@ -902,7 +1003,7 @@ body.dark .error {
   }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .sidebar {
+  .sidebar, .panel, .folder, .action-bar, dialog, nav {
     background: var(--paper);
   }
 }

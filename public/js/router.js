@@ -6,20 +6,6 @@ import { eventsPage } from "./pages/events.js";
 import { learnPage, sessionPage } from "./pages/session.js";
 export function render() {
   const [page = "dashboard", id] = location.hash.slice(1).split("/");
-  $("#crumb").textContent =
-    "Ruang personal / " +
-    ({
-      dashboard: "Dashboard",
-      notes: "Catatan",
-      paths: "Learning path",
-      events: "Jadwal & tenggat",
-      new: "Tambah catatan",
-      learn: "Mulai belajar",
-      session: "Sesi belajar",
-      finish: "Selesaikan sesi",
-      edit: "Edit catatan",
-      "path-new": "Buat path",
-    }[page] || "Dashboard");
   $$("[data-nav]").forEach((a) =>
     a.classList.toggle("active", a.dataset.nav === page),
   );

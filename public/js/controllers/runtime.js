@@ -72,7 +72,6 @@ export function initializeRuntime() {
     document.body.classList.add("dark");
   if (apiEnabled) {
     $("#sample").hidden = true;
-    $(".local-label").textContent = "MongoDB terhubung";
   }
   $("#sample").onclick = () => {
     if (

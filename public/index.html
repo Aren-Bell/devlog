@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>DevLog — Ruang belajar pribadi</title>
+    <meta name="theme-color" content="#314b29" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./css/style.css" />
     <script src="./config.js"></script>
     <script type="module" src="./js/app.js"></script>
@@ -12,7 +14,7 @@
     <a class="skip" href="#main">Lewati navigasi</a>
     <aside class="sidebar">
       <a class="brand" href="#dashboard"
-        ><span class="brandmark">d.</span>devlog<span class="brand-dot"
+        ><img class="brandmark" src="./favicon.svg" width="40" height="40" alt="" />devlog<span class="brand-dot"
           >/</span
         ></a
       >
@@ -23,10 +25,13 @@
         ><a href="#paths" data-nav="paths">⌘ <span>Learning path</span></a
         ><a href="#events" data-nav="events">▦ <span>Jadwal & tenggat</span></a>
       </nav>
+      <div class="sidebar-tools">
+        <button id="theme" class="quiet" aria-label="Ubah tema terang atau gelap">◐ <span>Ubah tema</span></button>
+        <button class="quiet" id="sample">Muat contoh</button>
+      </div>
       <div class="side-bottom">
         <div class="small-rule"></div>
         <p>Pelan-pelan,<br />tetap bertumbuh.</p>
-        <button id="theme" class="quiet">◐ <span>Ubah tema</span></button>
         <div class="profile">
           <span class="avatar">D</span>
           <div>Ruang personal<small>Tanpa akun</small></div>
@@ -34,13 +39,6 @@
       </div>
     </aside>
     <div class="workspace">
-      <header class="topbar">
-        <span id="crumb">Ruang personal / Dashboard</span>
-        <div>
-          <span class="local-label">Pratinjau lokal</span
-          ><button class="quiet" id="sample">Muat contoh</button>
-        </div>
-      </header>
       <main id="main" tabindex="-1"></main>
       <footer>
         DevLog <span>Ruang kecil untuk proses yang panjang.</span>

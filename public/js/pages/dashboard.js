@@ -15,23 +15,27 @@ import {
   calendar,
   eventsForCalendar,
   upcomingDeadlines,
+  calendarTone,
 } from "../services/calendar.js";
 export function dashboard() {
   let all = eventsForCalendar(),
     y = calendar.month.getFullYear(),
     m = calendar.month.getMonth(),
     offset = (new Date(y, m, 1).getDay() + 6) % 7,
-    days = new Date(y, m + 1, 0).getDate();
+    days = new Date(y, m + 1, 0).getDate(),
+    today = day();
   let cal = Array(offset).fill("<span></span>").join("");
   for (let i = 1; i <= days; i++) {
     let d = `${y}-${String(m + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+    const items = all.filter((event) => event.date === d);
+    const tones = [...new Set(items.map((event) => calendarTone(event, today)))];
     cal += /* HTML */ `<button
-      class="day ${d === day() ? "today" : ""} ${d === calendar.selected ? "selected" : ""}"
+      class="day ${d < today ? "past" : ""} ${d === today ? "today" : ""} ${d === calendar.selected ? "selected" : ""}"
       data-action="date:${d}"
-      aria-label="${dateText(d)}${all.some((e) => e.date === d) ? ", ada aktivitas" : ""}"
+      aria-label="${dateText(d)}${d < today ? ", sudah lewat" : ""}${items.length ? ", " + items.map((event) => event.type).join(", ") : ""}"
       aria-pressed="${d === calendar.selected}"
     >
-      ${i}${all.some((e) => e.date === d) ? '<span class="dot"></span>' : ""}
+      ${i}<span class="day-indicators" aria-hidden="true">${tones.map((tone) => `<i class="dot ${tone}"></i>`).join("")}</span>
     </button>`;
   }
   let notes = [...db.notes]
@@ -54,21 +58,23 @@ export function dashboard() {
             ${button("＋ Jadwal", "event-new", "quiet")}
           </div>
           <div class="calendar-controls">
-            <span class="month-title"
+            <div class="month-navigation">
+            <span class="month-title" aria-live="polite"
               >${calendar.month.toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span
-            >${button("‹", "month-prev")}${button("Hari ini", "month-today", "quiet")}${button("›", "month-next")}
+            ><button type="button" class="month-arrow" data-action="month-prev" aria-label="Bulan sebelumnya">‹</button><button type="button" class="month-arrow" data-action="month-next" aria-label="Bulan berikutnya">›</button>
+            </div>${button("Hari ini", "month-today", "quiet")}
           </div>
           <div class="weekdays">
             ${["SEN", "SEL", "RAB", "KAM", "JUM", "SAB", "MIN"].map((d) => /* HTML */ `<span>${d}</span>`).join("")}
           </div>
           <div class="days">${cal}</div>
           <div class="calendar-legend">
-            <span><i></i>Riwayat</span><span><i></i>Jadwal belajar</span
-            ><span><i></i>Tenggat</span>
+            <span><i class="dot history"></i>Riwayat / lewat</span><span><i class="dot schedule"></i>Jadwal belajar</span
+            ><span><i class="dot deadline"></i>Tenggat</span>
           </div>
           <div class="day-agenda">
             <h3>${dateText(calendar.selected)}</h3>
-            ${agenda.length ? agenda.map((e) => /* HTML */ `<p><strong>${esc(e.title)}</strong><br />${e.type}</p>`).join("") : "<p>Belum ada aktivitas pada tanggal ini.<br>Satu sesi kecil bisa jadi awal yang baik.</p>"}
+            ${agenda.length ? agenda.map((e) => /* HTML */ `<div class="agenda-item"><i class="dot ${calendarTone(e, today)}" aria-hidden="true"></i><div><strong>${esc(e.title)}</strong><p>${e.type}${e.date < today && e.kind !== "history" ? " · Sudah lewat" : ""}</p></div></div>`).join("") : "<p>Belum ada aktivitas pada tanggal ini.<br>Satu sesi kecil bisa jadi awal yang baik.</p>"}
           </div>
         </section>
         <div class="right-stack">

@@ -10,15 +10,21 @@ export function eventsForCalendar() {
       date: n.studyDate,
       title: n.title,
       type: "Riwayat belajar",
+      kind: "history",
     })),
     ...db.events.map((e) => ({
       ...e,
       type: e.type === "schedule" ? "Jadwal belajar" : "Tenggat",
+      kind: e.type === "schedule" ? "schedule" : "deadline",
     })),
     ...db.paths
       .filter((p) => p.deadline)
-      .map((p) => ({ date: p.deadline, title: p.title, type: "Tenggat path" })),
+      .map((p) => ({ date: p.deadline, title: p.title, type: "Tenggat path", kind: "deadline" })),
   ];
+}
+export function calendarTone(event, today = day()) {
+  if (event.kind === "deadline") return "deadline";
+  return event.kind === "history" || event.date < today ? "history" : "schedule";
 }
 export function upcomingDeadlines() {
   return [
