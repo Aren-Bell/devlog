@@ -25,13 +25,13 @@
       } else {
         const fadeOut = document.body.animate(
           [{ opacity: 1 }, { opacity: 0 }],
-          { duration: 120, fill: "forwards" },
+          { duration: 350, fill: "forwards" },
         );
         await fadeOut.finished;
         applyTheme();
         const fadeIn = document.body.animate(
           [{ opacity: 0 }, { opacity: 1 }],
-          { duration: 180, fill: "forwards" },
+          { duration: 550, fill: "forwards" },
         );
         await fadeIn.finished;
         fadeOut.cancel();

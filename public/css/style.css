@@ -1156,12 +1156,31 @@ body.dark { --adjacent-date: #929db7; }
   .days { grid-template-rows: repeat(6, 44px); }
 }
 
+
+.sidebar { view-transition-name: theme-sidebar; }
+.workspace { view-transition-name: theme-content; }
+dialog[open] { view-transition-name: theme-dialog; }
+#toast.visible { view-transition-name: theme-toast; }
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 280ms;
+  animation-duration: 900ms;
+  animation-timing-function: ease-in-out;
+}
+::view-transition-old(theme-sidebar),
+::view-transition-new(theme-sidebar),
+::view-transition-old(theme-content),
+::view-transition-new(theme-content),
+::view-transition-old(theme-dialog),
+::view-transition-new(theme-dialog),
+::view-transition-old(theme-toast),
+::view-transition-new(theme-toast) {
+  animation-duration: 700ms;
+  animation-delay: 200ms;
+  animation-fill-mode: both;
   animation-timing-function: ease-in-out;
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none; }
 }
