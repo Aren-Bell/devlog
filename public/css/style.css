@@ -1169,3 +1169,35 @@ body.dark { --adjacent-date: #929db7; }
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none; }
 }
+
+.cards > *, .folder-grid > * { min-width: 0; }
+.path-card { height: 420px; display: flex; flex-direction: column; align-items: stretch; }
+.path-card > .tag { align-self: flex-start; max-width: 100%; }
+.path-card > h2 { min-height: 44px; margin: 18px 0 8px; }
+.path-card > p { height: 46px; flex-shrink: 0; margin: 0; }
+.path-card > progress { flex-shrink: 0; margin: 22px 0 16px; }
+.path-card > .section-space, .path-card > .section-head { margin-top: auto; margin-bottom: 0; }
+.note-card { height: 250px; }
+.note-card > h3 { min-height: 38px; }
+.note-card > p { flex: none; margin: 10px 0; height: 44px; }
+.note-card > .meta { margin-top: auto; }
+.folder { height: 190px; }
+.activity { height: 154px; }
+.activity > p { height: 36px; }
+.activity-title > :first-child { min-width: 0; }
+.deadline-row { min-height: 100px; }
+.deadline-row > div:not(.deadline-date) { min-width: 0; }
+.path-card > h2, .path-card > p, .note-card > h3, .note-card > p,
+.activity > p, .deadline-row strong, .deadline-row p, .folder strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.activity-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+@media (max-width: 680px) {
+  .deadline-row { flex-wrap: wrap; }
+}
+
