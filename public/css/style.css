@@ -1284,3 +1284,37 @@ body.dark { --adjacent-date: #929db7; }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .dashboard-list { -webkit-mask-image: none; mask-image: none; }
 }
+
+.workspace {
+  --page-inset: 42px;
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+}
+#main { padding-left: var(--page-inset); padding-right: var(--page-inset); }
+footer { margin-inline: var(--page-inset); }
+.theme-toggle {
+  position: fixed;
+  right: 18px;
+  top: 16px;
+  z-index: 12;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  font-size: 22px;
+}
+#main .intro { padding-right: 44px; }
+@media (min-width: 1500px) {
+  .workspace { --page-inset: 60px; }
+}
+@media (max-width: 1100px) {
+  .workspace { --page-inset: 24px; }
+}
+@media (max-width: 680px) {
+  .workspace { --page-inset: 18px; padding-inline: 0; }
+  .theme-toggle { top: 10px; right: 12px; }
+  #main .intro { padding-right: 0; }
+}

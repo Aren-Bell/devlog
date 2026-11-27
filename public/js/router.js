@@ -5,7 +5,8 @@ import { pathsPage, pathDetail, pathForm } from "./pages/paths.js";
 import { eventsPage } from "./pages/events.js";
 import { learnPage, sessionPage } from "./pages/session.js";
 export function render() {
-  const [page = "dashboard", id] = location.hash.slice(1).split("/");
+  const [route, id] = location.hash.slice(1).split("/");
+  const page = route || "dashboard";
   $$("[data-nav]").forEach((a) =>
     a.classList.toggle("active", a.dataset.nav === page),
   );
