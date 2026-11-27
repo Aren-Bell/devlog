@@ -23,8 +23,10 @@ export function dashboard() {
     m = calendar.month.getMonth(),
     offset = (new Date(y, m, 1).getDay() + 6) % 7,
     today = day();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const visibleCells = Math.ceil((offset + daysInMonth) / 7) * 7;
   let cal = "";
-  for (let cell = 0; cell < 42; cell++) {
+  for (let cell = 0; cell < visibleCells; cell++) {
     const date = new Date(y, m, cell - offset + 1);
     const outsideMonth = date.getMonth() !== m;
     const d = day(date);

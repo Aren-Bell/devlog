@@ -1137,3 +1137,11 @@ nav a.active::before {
 }
 
 .day.outside-month { color: var(--history); }
+
+.days { grid-template-rows: repeat(6, 52px); }
+@media (min-width: 1500px) {
+  .days { grid-template-rows: repeat(6, 55px); }
+}
+@media (max-width: 680px) {
+  .days { grid-template-rows: repeat(6, 44px); }
+}
