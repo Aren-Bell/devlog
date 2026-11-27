@@ -32,7 +32,7 @@ export const statusLabel = {
 export function heading(title, sub, action = "") {
   return /* HTML */ `<div class="intro">
     <div>
-      <p class="eyebrow">Ruang personal / ${esc(title)}</p>
+
       <h1>${esc(title)}</h1>
       <p class="sub">${sub}</p>
     </div>

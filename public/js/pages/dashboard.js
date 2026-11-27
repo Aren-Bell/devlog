@@ -59,9 +59,9 @@ export function dashboard() {
           </div>
           <div class="calendar-controls">
             <div class="month-navigation">
-            <span class="month-title" aria-live="polite"
+            <button type="button" class="month-arrow" data-action="month-prev" aria-label="Bulan sebelumnya">‹</button><span class="month-title" aria-live="polite"
               >${calendar.month.toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span
-            ><button type="button" class="month-arrow" data-action="month-prev" aria-label="Bulan sebelumnya">‹</button><button type="button" class="month-arrow" data-action="month-next" aria-label="Bulan berikutnya">›</button>
+            ><button type="button" class="month-arrow" data-action="month-next" aria-label="Bulan berikutnya">›</button>
             </div>${button("Hari ini", "month-today", "quiet")}
           </div>
           <div class="weekdays">

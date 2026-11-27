@@ -1034,3 +1034,17 @@ nav a:active { background: var(--soft); }
     background: var(--paper);
   }
 }
+
+/* Keep the footer outside the scrolling content area. */
+body { height: 100dvh; overflow: hidden; }
+.workspace { height: 100dvh; display: flex; flex-direction: column; }
+#main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 0 4px 24px; }
+footer { flex-shrink: 0; margin-top: 0; padding: 20px 4px; font-size: 11px; }
+.calendar-controls .month-arrow { font-size: 16px; min-width: 44px; background: transparent; border: 0; box-shadow: none; }
+.month-title { margin: 0; }
+@media (max-width: 680px) {
+  .sidebar { flex: 0 0 auto; }
+  body { display: flex; flex-direction: column; }
+  .workspace { height: auto; flex: 1; min-height: 0; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  footer { padding-block: 12px; }
+}
