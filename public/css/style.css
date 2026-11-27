@@ -1038,7 +1038,29 @@ nav a:active { background: var(--soft); }
 /* Keep the footer outside the scrolling content area. */
 body { height: 100dvh; overflow: hidden; }
 .workspace { height: 100dvh; display: flex; flex-direction: column; }
-#main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 0 4px 24px; }
+#main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 0 20px 40px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+}
+:root { --scroll-thumb: #68769566; }
+body.dark { --scroll-thumb: #c0cbed66; }
+#main::-webkit-scrollbar { width: 6px; }
+#main::-webkit-scrollbar-track { background: transparent; }
+#main::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+#main::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+#main::-webkit-scrollbar-button { display: none; }
+@media (min-width: 681px) {
+  .sidebar { padding-bottom: 14px; }
+  .profile { height: 72px; }
+  footer { height: 100px; align-items: center; }
+}
 footer { flex-shrink: 0; margin-top: 0; padding: 20px 4px; font-size: 11px; }
 .calendar-controls .month-arrow { font-size: 16px; min-width: 44px; background: transparent; border: 0; box-shadow: none; }
 .month-title { margin: 0; }
@@ -1047,4 +1069,9 @@ footer { flex-shrink: 0; margin-top: 0; padding: 20px 4px; font-size: 11px; }
   body { display: flex; flex-direction: column; }
   .workspace { height: auto; flex: 1; min-height: 0; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   footer { padding-block: 12px; }
+  #main { padding-right: 12px; }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #main { -webkit-mask-image: none; mask-image: none; }
 }
