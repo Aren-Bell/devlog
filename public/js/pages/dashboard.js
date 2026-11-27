@@ -41,10 +41,13 @@ export function dashboard() {
       ${date.getDate()}<span class="day-indicators" aria-hidden="true">${tones.map((tone) => `<i class="dot ${tone}"></i>`).join("")}</span>
     </button>`;
   }
+  const recentStart = day(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 2));
+  const nearEnd = day(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 3));
+  const recent = (note) => note.studyDate >= recentStart && note.studyDate <= today;
+  const near = (event) => event.date <= nearEnd;
   let notes = [...db.notes]
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .slice(0, 3),
-    due = upcomingDeadlines().slice(0, 3),
+      .sort((a, b) => Number(recent(b)) - Number(recent(a)) || b.studyDate.localeCompare(a.studyDate) || b.createdAt.localeCompare(a.createdAt)),
+    due = upcomingDeadlines().sort((a, b) => Number(near(b)) - Number(near(a)) || a.date.localeCompare(b.date)),
     agenda = all.filter((e) => e.date === calendar.selected);
   main.innerHTML =
     heading(
@@ -77,7 +80,7 @@ export function dashboard() {
           </div>
           <div class="day-agenda">
             <h3>${dateText(calendar.selected)}</h3>
-            ${agenda.length ? agenda.map((e) => /* HTML */ `<div class="agenda-item"><i class="dot ${calendarTone(e, today)}" aria-hidden="true"></i><div><strong>${esc(e.title)}</strong><p>${e.type}${e.date < today && e.kind !== "history" ? " · Sudah lewat" : ""}</p></div></div>`).join("") : "<p>Belum ada aktivitas pada tanggal ini.<br>Satu sesi kecil bisa jadi awal yang baik.</p>"}
+            <div class="dashboard-list agenda-list" tabindex="0" aria-label="Aktivitas tanggal terpilih">${agenda.length ? agenda.map((e) => /* HTML */ `<div class="agenda-item"><i class="dot ${calendarTone(e, today)}" aria-hidden="true"></i><div><strong>${esc(e.title)}</strong><p>${e.type}${e.date < today && e.kind !== "history" ? " · Sudah lewat" : ""}</p></div></div>`).join("") : "<p>Belum ada aktivitas pada tanggal ini.<br>Satu sesi kecil bisa jadi awal yang baik.</p>"}</div>
           </div>
         </section>
         <div class="right-stack">
@@ -86,7 +89,7 @@ export function dashboard() {
               <h2>Aktivitas terbaru</h2>
               <a href="#notes">Semua catatan ↗</a>
             </div>
-            ${
+            <div class="dashboard-list activity-list" tabindex="0" aria-label="Daftar aktivitas terbaru">${
               db.session
                 ? /* HTML */ `<button class="activity" data-action="active">
                     <span class="tag"
@@ -123,14 +126,14 @@ export function dashboard() {
                     "Belum ada catatan. Mulai sesi pertamamu atau catat hal yang baru dipelajari.",
                   )
                 : "")
-            }
+            }</div>
           </section>
           <section class="panel">
             <div class="section-head">
               <h2>Tenggat terdekat</h2>
               <a href="#events">Lihat jadwal ↗</a>
             </div>
-            ${
+            <div class="dashboard-list deadline-list" tabindex="0" aria-label="Daftar tenggat terdekat">${
               due
                 .map(
                   (e) =>
@@ -153,7 +156,7 @@ export function dashboard() {
               empty(
                 "Belum ada tenggat. Atur target saat membuat path, atau tambahkan tenggat sendiri.",
               )
-            }
+            }</div>
           </section>
         </div>
       </div>

@@ -1248,3 +1248,24 @@ body.dark { --adjacent-date: #929db7; }
 
 .search-filter-toggle { width: 42px; display: grid; place-items: center; padding: 0; }
 .filter-active-dot { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.dashboard-list {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+  padding-right: 10px;
+}
+.activity-list { max-height: 363px; }
+.deadline-list { max-height: 268px; }
+.agenda-list { max-height: 210px; }
+.dashboard-list > :first-child { margin-top: 0; }
+.dashboard-list::-webkit-scrollbar { width: 5px; }
+.dashboard-list::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+.agenda-list .agenda-item { min-height: 70px; }
+.agenda-list .agenda-item > div { min-width: 0; }
+.agenda-list strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
