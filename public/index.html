@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DevLog — Ruang belajar pribadi</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati navigasi</a>
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"
+        ><span class="brandmark">d.</span>devlog<span class="brand-dot"
+          >/</span
+        ></a
+      >
+      <div class="nav-label">Ruang belajarmu</div>
+      <nav aria-label="Navigasi utama">
+        <a href="#dashboard" data-nav="dashboard">◫ <span>Dashboard</span></a
+        ><a href="#notes" data-nav="notes">▤ <span>Catatan</span></a
+        ><a href="#paths" data-nav="paths">⌘ <span>Learning path</span></a
+        ><a href="#events" data-nav="events">▦ <span>Jadwal & tenggat</span></a>
+      </nav>
+      <div class="side-bottom">
+        <div class="small-rule"></div>
+        <p>Pelan-pelan,<br />tetap bertumbuh.</p>
+        <button id="theme" class="quiet">◐ <span>Ubah tema</span></button>
+        <div class="profile">
+          <span class="avatar">D</span>
+          <div>Ruang personal<small>Tanpa akun</small></div>
+        </div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span id="crumb">Ruang personal / Dashboard</span>
+        <div>
+          <span class="local-label">Pratinjau lokal</span
+          ><button class="quiet" id="sample">Muat contoh</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer>
+        DevLog <span>Ruang kecil untuk proses yang panjang.</span>
+      </footer>
+    </div>
+    <dialog id="dialog"><div id="dialog-body"></div></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
