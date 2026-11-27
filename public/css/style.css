@@ -1135,3 +1135,5 @@ nav a.active::before {
 @supports not (backdrop-filter: blur(1px)) {
   nav a.active { background: var(--paper); }
 }
+
+.day.outside-month { color: var(--history); }

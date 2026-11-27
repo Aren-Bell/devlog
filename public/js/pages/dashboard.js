@@ -22,20 +22,21 @@ export function dashboard() {
     y = calendar.month.getFullYear(),
     m = calendar.month.getMonth(),
     offset = (new Date(y, m, 1).getDay() + 6) % 7,
-    days = new Date(y, m + 1, 0).getDate(),
     today = day();
-  let cal = Array(offset).fill("<span></span>").join("");
-  for (let i = 1; i <= days; i++) {
-    let d = `${y}-${String(m + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+  let cal = "";
+  for (let cell = 0; cell < 42; cell++) {
+    const date = new Date(y, m, cell - offset + 1);
+    const outsideMonth = date.getMonth() !== m;
+    const d = day(date);
     const items = all.filter((event) => event.date === d);
     const tones = [...new Set(items.map((event) => calendarTone(event, today)))];
     cal += /* HTML */ `<button
-      class="day ${d < today ? "past" : ""} ${d === today ? "today" : ""} ${d === calendar.selected ? "selected" : ""}"
+      class="day ${outsideMonth ? "outside-month" : ""} ${d < today ? "past" : ""} ${d === today ? "today" : ""} ${d === calendar.selected ? "selected" : ""}"
       data-action="date:${d}"
-      aria-label="${dateText(d)}${d < today ? ", sudah lewat" : ""}${items.length ? ", " + items.map((event) => event.type).join(", ") : ""}"
+      aria-label="${dateText(d)}${outsideMonth ? ", bulan sebelah" : ""}${d < today ? ", sudah lewat" : ""}${items.length ? ", " + items.map((event) => event.type).join(", ") : ""}"
       aria-pressed="${d === calendar.selected}"
     >
-      ${i}<span class="day-indicators" aria-hidden="true">${tones.map((tone) => `<i class="dot ${tone}"></i>`).join("")}</span>
+      ${date.getDate()}<span class="day-indicators" aria-hidden="true">${tones.map((tone) => `<i class="dot ${tone}"></i>`).join("")}</span>
     </button>`;
   }
   let notes = [...db.notes]
