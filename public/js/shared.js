@@ -30,14 +30,7 @@ export const statusLabel = {
   sudah_paham: "Sudah paham",
 };
 export function heading(title, sub, action = "") {
-  return /* HTML */ `<div class="intro">
-    <div>
-
-      <h1>${esc(title)}</h1>
-      <p class="sub">${sub}</p>
-    </div>
-    ${action}
-  </div>`;
+  return `<div class="page-actions">${action}</div>`;
 }
 export function button(label, action, cls = "") {
   return /* HTML */ `<button

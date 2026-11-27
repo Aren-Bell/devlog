@@ -1318,3 +1318,26 @@ footer { margin-inline: var(--page-inset); }
   .theme-toggle { top: 10px; right: 12px; }
   #main .intro { padding-right: 0; }
 }
+
+#main { padding-top: 68px; padding-bottom: 90px; }
+.floating-actions {
+  position: fixed;
+  right: 26px;
+  bottom: 116px;
+  z-index: 9;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: calc(100vw - 36px);
+}
+.floating-actions button {
+  background: var(--paper);
+  border-radius: 24px;
+  box-shadow: var(--shadow), 0 8px 24px #00000026;
+}
+.floating-actions button.primary { background: var(--accent); }
+@media (max-width: 680px) {
+  #main { padding-top: 20px; }
+  .floating-actions { right: 18px; bottom: calc(145px + env(safe-area-inset-bottom)); }
+}

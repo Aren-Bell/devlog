@@ -10,6 +10,7 @@ export function render() {
   $$("[data-nav]").forEach((a) =>
     a.classList.toggle("active", a.dataset.nav === page),
   );
+  $("#floating-actions").replaceChildren();
   try {
     if (page === "notes") notesPage(id);
     else if (page === "new") noteForm();
@@ -21,6 +22,9 @@ export function render() {
     else if (page === "session") sessionPage();
     else if (page === "finish") db.session ? noteForm(null, true) : go("notes");
     else dashboard();
+    const floating = $("#floating-actions");
+    main.querySelectorAll(".page-actions button, .action-bar .actions button").forEach((button) => floating.append(button));
+    main.querySelectorAll(".page-actions, .action-bar").forEach((element) => element.remove());
   } catch {
     main.innerHTML = empty(
       "Halaman gagal dimuat. Muat ulang halaman untuk mencoba kembali.",
