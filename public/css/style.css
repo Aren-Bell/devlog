@@ -1355,3 +1355,10 @@ footer { margin-inline: var(--page-inset); }
   .sidebar nav { margin-top: 28px; gap: 2px; }
   .sidebar nav a { min-height: 44px; padding-block: 10px; }
 }
+
+.folder-actions, .note-detail-bottom { justify-content: space-between; align-items: center; }
+.note-detail-tools { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+.plain-action { background: transparent; border-color: transparent; box-shadow: none; }
+.plain-action.danger { color: var(--deadline); }
+.plain-action.edit { color: var(--accent); }
+.plain-action:hover { background: var(--soft); }

@@ -41,9 +41,9 @@ export function notesPage(folder, query = "", results = null, filters = {}) {
     (results !== null
       ? `<div class="section-head"><h2>Hasil pencarian</h2><span class="count">${list.length} catatan</span></div>`
       : folder
-      ? /* HTML */ `<div class="toolbar">
+      ? /* HTML */ `<div class="toolbar folder-actions">
           <a href="#notes">‹ Semua folder</a
-          >${button("Hapus folder", "delete-tag:" + folder, "quiet")}
+          >${button("♜ Hapus folder", "delete-tag:" + folder, "plain-action danger")}
         </div>`
       : /* HTML */ `<div class="section-head">
             <h2>Folder belajar</h2>
@@ -243,14 +243,14 @@ export function noteDetail(id) {
   if (!n) return;
   modal(
     /* HTML */ `<span class="tag">${esc(tagName(n.tagId))}</span>
-      <h2 class="section-space">${esc(n.title)}</h2>
+      <div class="note-detail-tools">${button("✎ Edit", "edit:" + n.id, "plain-action edit")}${button("♜ Hapus", "delete-note:" + n.id, "plain-action danger")}</div><h2 class="section-space">${esc(n.title)}</h2>
       <div class="meta">
         ${dateText(n.studyDate)} · ${duration(n.durationSeconds)} ·
         ${statusLabel[n.understanding]}
       </div>
       <p class="reading">${esc(n.content || "Tidak ada isi catatan.")}</p>
-      <div class="actions">
-        ${button("Edit", "edit:" + n.id)}${button("Hapus", "delete-note:" + n.id)}${button("Lanjutkan", "continue-note:" + n.id, "primary")}${button("Kembali", "close")}
+      <div class="actions note-detail-bottom">
+        ${button("‹ Kembali", "close", "plain-action")}${button("Lanjutkan ▷", "continue-note:" + n.id, "plain-action edit")}
       </div>`,
   );
 }
