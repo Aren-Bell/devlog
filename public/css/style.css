@@ -1357,10 +1357,18 @@ footer { margin-inline: var(--page-inset); }
   z-index: 5;
   margin-top: 0;
   padding: 12px 0;
-  background: var(--paper);
-  border-radius: 16px;
-  box-shadow: 0 8px 18px #0000000a;
+  background: var(--bg);
 }
-#search-form > .toolbar { margin-bottom: 0; padding-inline: 12px; }
-#search-status { margin: 10px 12px 0; }
+#search-form::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+  pointer-events: none;
+}
+#search-form > .toolbar { margin-bottom: 0; }
+#search-status { margin: 10px 0 0; }
 #search-status:empty { display: none; }
