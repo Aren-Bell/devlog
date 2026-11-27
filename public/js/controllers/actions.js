@@ -1,3 +1,10 @@
+import { apiEnabled } from "../services/storage.js";
+import {
+  remoteActions,
+  handleApiAction,
+  handleApiChecklist,
+  handleApiNewTag,
+} from "./api-controller.js";
 import {
   $,
   uid,
@@ -24,6 +31,10 @@ export function registerActions() {
     if (!el) return;
     if (el.closest("form") && el.type !== "submit") e.preventDefault();
     const [a, id, stepId] = el.dataset.action.split(":");
+    if (apiEnabled && remoteActions.has(a)) {
+      handleApiAction(a, id, stepId);
+      return;
+    }
     if (a === "close") {
       dialog.close();
       return;
@@ -168,6 +179,10 @@ export function registerActions() {
     } else if (a === "event-new") eventForm();
     else if (a === "event") eventForm(id);
     else if (a === "delete-event") {
+      if (apiEnabled) {
+        handleApiAction(a, id, stepId);
+        return;
+      }
       if (confirm("Hapus jadwal ini?")) {
         db.events = db.events.filter((e) => e.id !== id);
         save();
@@ -194,6 +209,10 @@ export function registerActions() {
   });
   document.addEventListener("change", (e) => {
     if (e.target.dataset.check) {
+      if (apiEnabled) {
+        handleApiChecklist(e.target);
+        return;
+      }
       const [p, s] = e.target.dataset.check.split(":");
       db.paths.find((x) => x.id === p).steps.find((x) => x.id === s).completed =
         e.target.checked;
@@ -203,6 +222,10 @@ export function registerActions() {
   });
   document.addEventListener("change", (e) => {
     if (e.target.name === "tagId" && e.target.value === "__new__") {
+      if (apiEnabled) {
+        handleApiNewTag(e.target);
+        return;
+      }
       let name = prompt("Nama tag / folder baru");
       if (!name?.trim()) {
         e.target.value = "";

@@ -4,6 +4,18 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "test": "node tests/storage-regression.cjs && node --test tests/validation.test.js",
+    "test:api": "node tests/api.integration.test.js",
+    "test:postman": "node tests/postman.integration.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "supertest": "^7.3.2"
   }
 }

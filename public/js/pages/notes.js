@@ -1,3 +1,4 @@
+import { apiEnabled } from "../services/storage.js";
 import {
   $,
   esc,
@@ -102,6 +103,16 @@ export function noteForm(id, finish = false) {
   if (!finish)
     try {
       draft = JSON.parse(localStorage.getItem(draftKey(id)));
+    } catch {}
+  if (finish && apiEnabled && s)
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("devlog-session-draft:" + s.id),
+      );
+      if (saved) {
+        s.content = saved.content;
+        s.understanding = saved.understanding;
+      }
     } catch {}
   let v = s || (draft ? { ...n, ...draft } : n) || {},
     seconds = s ? s.elapsed : v.durationSeconds || 0;
@@ -210,7 +221,7 @@ ${esc(v.content)}</textarea>
           </button>
         </div>
         <p class="hint">
-          Pratinjau UI: catatan tersimpan di browser ini, belum di MongoDB.
+          ${apiEnabled ? "Catatan disimpan melalui API ke MongoDB." : "Pratinjau UI: tersimpan di browser ini, belum di MongoDB."}
         </p>
       </form>
     </div>`;

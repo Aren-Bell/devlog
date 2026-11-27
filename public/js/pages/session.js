@@ -1,3 +1,4 @@
+import { apiEnabled } from "../services/storage.js";
 import {
   $,
   esc,
@@ -67,7 +68,7 @@ export function sessionPage() {
       </div>
       ${button("Batalkan sesi", "cancel-session", "quiet")}
       <p class="hint">
-        Pratinjau lokal. Timer dijeda saat tab ditutup atau dimuat ulang.
+        ${apiEnabled ? "Sesi tersimpan di server. Heartbeat setiap 5 menit." : "Pratinjau lokal. Timer dijeda saat tab ditutup atau dimuat ulang."}
       </p>
     </section>`;
 }

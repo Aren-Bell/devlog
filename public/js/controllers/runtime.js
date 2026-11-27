@@ -1,3 +1,5 @@
+import { apiEnabled } from "../services/storage.js";
+import { sessionRequest, pauseOnExit } from "../services/api.js";
 import {
   $,
   uid,
@@ -24,15 +26,25 @@ export function autosave() {
       if (f.dataset.finish === "true" && db.session) {
         db.session.content = d.content;
         db.session.understanding = d.understanding;
-        save();
+        if (apiEnabled)
+          localStorage.setItem(
+            "devlog-session-draft:" + db.session.id,
+            JSON.stringify(d),
+          );
+        else save();
       } else localStorage.setItem(draftKey(f.dataset.id), JSON.stringify(d));
     } catch {
       toast("Draft gagal disimpan di browser.");
     }
   }
   if (db.session) {
-    db.session.lastHeartbeatAt = Date.now();
-    save();
+    if (apiEnabled) {
+      if (db.session.status === "running")
+        sessionRequest("heartbeat").catch((error) => toast(error.message));
+    } else {
+      db.session.lastHeartbeatAt = Date.now();
+      save();
+    }
   }
 }
 export function initializeRuntime() {
@@ -42,7 +54,8 @@ export function initializeRuntime() {
   }, 1000);
   window.addEventListener("pagehide", () => {
     autosave();
-    pause();
+    if (apiEnabled) pauseOnExit();
+    else pause();
   });
   window.addEventListener("hashchange", () => {
     render();
@@ -57,6 +70,10 @@ export function initializeRuntime() {
   };
   if (localStorage.getItem("devlog-theme") === "dark")
     document.body.classList.add("dark");
+  if (apiEnabled) {
+    $("#sample").hidden = true;
+    $(".local-label").textContent = "MongoDB terhubung";
+  }
   $("#sample").onclick = () => {
     if (
       !confirm(
@@ -108,7 +125,7 @@ export function initializeRuntime() {
     render();
     toast("Data contoh ditambahkan, tersimpan lokal.");
   };
-  if (db.session?.status === "running") {
+  if (!apiEnabled && db.session?.status === "running") {
     db.session.status = "paused";
     save();
   }

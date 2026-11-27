@@ -1,3 +1,5 @@
+import { apiEnabled } from "../services/storage.js";
+import { handleApiForm } from "./api-controller.js";
 import { saveNote } from "../services/notes.js";
 import { $, uid, db, save, toast, go, dialog, draftKey } from "../shared.js";
 import { startSession } from "./session.js";
@@ -5,6 +7,10 @@ import { render } from "../router.js";
 export function registerForms() {
   document.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (apiEnabled) {
+      handleApiForm(e.target);
+      return;
+    }
     let f = e.target,
       d = Object.fromEntries(new FormData(f));
     if (f.id === "note-form") {

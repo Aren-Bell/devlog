@@ -18,7 +18,7 @@ function bundle(file) {
   );
   code = code
     .replace(/^export\s*\{[^}]+\};?/gm, "")
-    .replace(/\bexport (?=(function|const|let))/g, "");
+    .replace(/\bexport (?=(async function|function|const|let))/g, "");
   return dependencies.join("\n") + "\n" + code;
 }
 const source = bundle(path.join(__dirname, "../public/js/app.js"));
