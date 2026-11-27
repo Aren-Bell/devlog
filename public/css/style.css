@@ -1350,3 +1350,17 @@ footer { margin-inline: var(--page-inset); }
 @media (min-width: 681px) and (max-width: 1100px) {
   .sidebar { width: 200px; }
 }
+
+#search-form {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 0;
+  padding: 12px 0;
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: 0 8px 18px #0000000a;
+}
+#search-form > .toolbar { margin-bottom: 0; padding-inline: 12px; }
+#search-status { margin: 10px 12px 0; }
+#search-status:empty { display: none; }
