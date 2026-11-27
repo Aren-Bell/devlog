@@ -14,7 +14,6 @@ export function searchForm(label, query, resource, filters = {}) {
       ? select("origin", "Asal path", [["", "Semua path"], ["custom", "Path pribadi"], ["builtin", "Path bawaan"]])
       : select("type", "Jenis", [["", "Semua jenis"], ["schedule", "Jadwal belajar"], ["deadline", "Tenggat"]]);
   return `<form id="search-form" role="search" class="section-space">
-    <label for="search-query">${esc(label)}</label>
     <div class="toolbar">
       <div class="search-input-shell">
         <input id="search-query" aria-label="${esc(label)}" name="search" type="search" maxlength="150" value="${esc(query)}" placeholder="Ketik kata kunci" />
