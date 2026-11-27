@@ -1350,3 +1350,8 @@ footer { margin-inline: var(--page-inset); }
 @media (min-width: 681px) and (max-width: 1100px) {
   .sidebar { width: 200px; }
 }
+
+@media (min-width: 681px) {
+  .sidebar nav { margin-top: 28px; gap: 2px; }
+  .sidebar nav a { min-height: 44px; padding-block: 10px; }
+}
