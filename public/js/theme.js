@@ -11,11 +11,43 @@
       getComputedStyle(document.body).getPropertyValue("--bg").trim();
   }
 
+  let changingTheme = false;
+  async function transitionTheme() {
+    if (changingTheme) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme();
+      return;
+    }
+    changingTheme = true;
+    try {
+      if (document.startViewTransition) {
+        await document.startViewTransition(applyTheme).finished;
+      } else {
+        const fadeOut = document.body.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 120, fill: "forwards" },
+        );
+        await fadeOut.finished;
+        applyTheme();
+        const fadeIn = document.body.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 180, fill: "forwards" },
+        );
+        await fadeIn.finished;
+        fadeOut.cancel();
+        fadeIn.cancel();
+      }
+    } finally {
+      changingTheme = false;
+    }
+  }
+
   button.addEventListener("click", () => {
+    if (changingTheme) return;
     preference = document.body.classList.contains("dark") ? "light" : "dark";
     localStorage.setItem("devlog-theme", preference);
-    applyTheme();
+    transitionTheme();
   });
-  systemTheme.addEventListener("change", applyTheme);
+  systemTheme.addEventListener("change", transitionTheme);
   applyTheme();
 })();

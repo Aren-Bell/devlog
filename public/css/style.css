@@ -1155,3 +1155,13 @@ body.dark { --adjacent-date: #929db7; }
 @media (max-width: 680px) {
   .days { grid-template-rows: repeat(6, 44px); }
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
