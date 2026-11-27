@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 :root {
   --bg: #e8edf8;
   --paper: #fcfcff;
@@ -26,7 +26,7 @@ body {
   background-attachment: fixed;
   color: var(--text);
   font:
-    14px "DM Sans",
+    14px Inter,
     sans-serif;
 }
 body.dark {
@@ -127,7 +127,7 @@ a:hover {
 }
 .brand {
   font:
-    800 27px Manrope,
+    800 27px Inter,
     sans-serif;
   display: flex;
   align-items: center;
@@ -189,7 +189,7 @@ nav a.active {
 }
 .side-bottom p {
   font:
-    500 19px/1.6 Manrope,
+    500 19px/1.6 Inter,
     sans-serif;
   letter-spacing: -0.6px;
   padding: 0 12px;
@@ -245,7 +245,7 @@ small {
 h1,
 h2,
 h3 {
-  font-family: Manrope, sans-serif;
+  font-family: Inter, sans-serif;
 }
 h1 {
   font-size: clamp(28px, 3vw, 40px);
@@ -747,7 +747,7 @@ progress {
 }
 .timer {
   font:
-    500 clamp(50px, 9vw, 88px) Manrope,
+    500 clamp(50px, 9vw, 88px) Inter,
     sans-serif;
   letter-spacing: -4px;
   font-variant-numeric: tabular-nums;
