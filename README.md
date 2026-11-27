@@ -142,10 +142,3 @@ Body event: `title`, `date`, `type` (`schedule` atau `deadline`), dan `descripti
 
 Sesi bebas menerima `title` dan `tagId` opsional; sesi path menerima `pathId` dan `stepId`. Hanya satu sesi aktif diperbolehkan. Jeda sesi sebelum finish; body finish berisi `content` opsional dan `understanding`. Durasi dihitung server. Heartbeat dikirim tiap lima menit; sesi yang kehilangan heartbeat lebih dari enam menit dijeda pada request berikutnya.
 
-## Deployment
-
-Proyek Vercel `devlog` pada workspace `adrianbw28-7013` terhubung ke repository ini. Push ke branch `main` memicu deployment produksi. UI dan API dapat langsung diakses melalui [DevLog](https://devlog-delta-three.vercel.app/).
-
-Environment Vercel memerlukan `MONGODB_URI`; `MONGODB_DB` opsional dengan default `devlog`. File `.env` lokal tidak ikut dikirim lewat GitHub. Cluster Atlas harus mengizinkan koneksi dari server hosting. Deployment saat ini menggunakan aturan jaringan Atlas `0.0.0.0/0` yang disetujui pemilik; autentikasi database tetap wajib.
-
-GitHub Pages merupakan pratinjau statis dan tidak menjalankan Express. Workflow Pages tidak disertakan di repository; gunakan URL Vercel untuk aplikasi dengan backend.
