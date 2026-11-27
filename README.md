@@ -158,30 +158,33 @@ Body event: `title`, `date`, `type` (`schedule` atau `deadline`), dan `descripti
 Sesi bebas menerima `title` dan `tagId` opsional; sesi path menerima `pathId` dan `stepId`. Hanya satu sesi aktif diperbolehkan. Jeda sesi sebelum finish; body finish berisi `content` opsional dan `understanding`. Durasi dihitung server. Heartbeat dikirim tiap lima menit; sesi yang kehilangan heartbeat lebih dari enam menit dijeda pada request berikutnya.
 
 
-## Pencarian
+### Pencarian
 
-Halaman Catatan, Learning Path, dan Jadwal menyediakan kolom pencarian dengan tombol Cari dan Reset. Pencarian tidak membedakan huruf besar/kecil, memakai kata kunci literal (bukan regex), dan dibatasi 150 karakter. Catatan mencari judul/isi, path mencari nama/deskripsi/judul langkah/target langkah, dan jadwal mencari judul/keterangan.
+| HTTP Method | Endpoint | Fungsi |
+| --- | --- | --- |
+| GET | `/notes?search=express` | Mencari catatan berdasarkan judul atau isi |
+| GET | `/paths?type=personal&search=mongodb` | Mencari path berdasarkan nama, deskripsi, judul langkah, atau target langkah |
+| GET | `/paths?type=template&search=backend` | Mencari template learning path |
+| GET | `/events?search=belajar` | Mencari jadwal dan tenggat berdasarkan judul atau keterangan |
 
-Contoh: `GET /api/notes?search=express`, `GET /api/paths?type=personal&search=mongodb`, dan `GET /api/events?search=belajar&month=2026-11`. Search dapat digabungkan dengan filter yang tersedia. Kata kunci kosong menampilkan data tanpa batasan pencarian; hasil tidak ditemukan mengembalikan array kosong dengan status 200. Pada halaman Catatan utama, search mencakup semua folder; di dalam folder, search dibatasi ke folder tersebut.
-
-Collection Postman mencakup request search tambahan; ringkasan 27 November 2026 merekam pengujian sebelum fitur search ditambahkan.
+Parameter `search` menerima maksimal 150 karakter, memakai kata kunci literal, dan mengabaikan perbedaan huruf besar/kecil. Hasil kosong mengembalikan array kosong dengan status 200. Pencarian bisa digabungkan dengan filter dan pengurutan. Di UI, pencarian catatan mencakup semua folder pada halaman utama dan mengikuti folder yang sedang dibuka.
 
 ### Filter dan pengurutan
 
-Tekan ikon filter di dalam kolom pencarian untuk memilih filter dan urutan melalui popup, lalu tekan Terapkan. Titik kecil pada ikon menandakan ada filter atau urutan yang sedang diterapkan. Tombol Cari menjalankan kata kunci beserta filter yang dipilih. Reset mengembalikan semuanya ke kondisi awal; popup dapat ditutup dengan Tutup, Escape, atau klik di luar popup.
-
-| Halaman | Filter | Urutan |
+| HTTP Method | Endpoint | Fungsi |
 | --- | --- | --- |
-| Catatan | `understanding`, `from`, `to` (tanggal belajar) | `newest` (default), `oldest`, `title` |
-| Learning Path | `origin=custom` (buatan sendiri) atau `origin=builtin` (bawaan) | `newest` (default), `oldest`, `title` |
-| Jadwal & tenggat | `type=schedule/deadline`, `from`, `to` | `oldest` (tanggal terdekat, default), `newest` (terjauh), `title` |
+| GET | `/notes?understanding=perlu_latihan&from=2026-11-01&to=2026-11-28&sort=oldest` | Memfilter status pemahaman dan tanggal belajar, lalu mengurutkan catatan |
+| GET | `/paths?type=personal&origin=custom&sort=title` | Memfilter asal path dan mengurutkan berdasarkan judul |
+| GET | `/events?type=deadline&from=2026-11-28&sort=oldest` | Memfilter jenis dan tanggal event, lalu mengurutkan dari tanggal terdekat |
 
-Rentang tanggal memakai `YYYY-MM-DD`, inklusif; tanggal awal setelah tanggal akhir ditolak dengan 400. Filter bulan event tetap dapat digabungkan dengan rentang tanggal. Parameter `type=personal` pada API path memilih koleksi path yang dijalani; ini mencakup path buatan sendiri dan salinan template yang diikuti. Gunakan `origin` untuk menyaring asalnya. Path dengan `sourceTemplateId` tetap ditampilkan sebagai **Path bawaan** setelah diikuti; path yang dibuat sendiri ditampilkan sebagai **Path pribadi**. `type=template` memilih katalog template yang dapat diikuti.
+`from` dan `to` memakai format `YYYY-MM-DD` dengan batas inklusif. Rentang terbalik ditolak dengan status 400. Nilai `sort` tersedia berupa `newest`, `oldest`, dan `title`. Catatan dan path memakai urutan terbaru secara default, sedangkan event memakai tanggal terdekat.
 
-Contoh filter gabungan dengan pengurutan:
+Filter `origin` menerima `custom` untuk path buatan sendiri atau `builtin` untuk path bawaan. Parameter `type=personal` mencakup keduanya setelah diikuti, sedangkan `type=template` memilih katalog template. Filter event menerima `type=schedule` atau `type=deadline`, dan bisa digabungkan dengan `month`.
 
-```http
-GET /api/notes?search=express&understanding=perlu_latihan&from=2026-11-01&to=2026-11-28&sort=oldest
-GET /api/paths?type=personal&origin=custom&sort=title
-GET /api/events?type=deadline&from=2026-11-28&sort=oldest
-```
+Di UI, tekan ikon filter, tentukan pilihan, lalu tekan Terapkan. Titik pada ikon menandakan filter atau urutan aktif. Reset mengembalikan pilihan awal.
+
+## Data dummy untuk demonstrasi
+
+Jalankan `npm run seed:demo` untuk menambahkan 18 catatan, 3 path pribadi, 12 jadwal/tenggat, dan 6 folder ke database yang dikonfigurasi di environment. Semua judul diberi awalan `Contoh:`. Tersedia ketiga status pemahaman, catatan tanpa folder, progres path yang bervariasi, serta tanggal lampau, hari ini, dan mendatang. Data yang sudah ada tidak diubah; ID tetap mencegah duplikasi saat dijalankan ulang. Proses memakai transaksi MongoDB.
+
+Untuk preview tanpa API, tombol Muat contoh menambahkan dataset yang sama ke penyimpanan browser. Data dummy tidak otomatis dibuat saat deployment atau server dinyalakan.
