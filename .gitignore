@@ -9,5 +9,4 @@ node_modules/
 postman/results.json
 .vercel/
 tests/
-postman/
 .github/workflows/

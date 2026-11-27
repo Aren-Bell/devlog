@@ -19,7 +19,9 @@ UI dan backend tersedia pada alamat yang sama. Aplikasi versi ini belum memakai 
 | Vercel | Hosting UI dan backend Express |
 | Supertest dan Newman | Dependencies development untuk pengujian lokal |
 
-Versi dependency terpasang dicatat dalam `package-lock.json`. Berkas pengujian, collection Postman, dan workflow disimpan lokal dan tidak disertakan dalam repository ini.
+Versi dependency terpasang dicatat dalam `package-lock.json`. Berkas pengujian otomatis dan workflow disimpan lokal. Collection Postman tersedia di [`postman/DevLog.postman_collection.json`](postman/DevLog.postman_collection.json), beserta ringkasan hasil pengujian di [`postman/verification-summary.json`](postman/verification-summary.json).
+
+Untuk menguji API, import collection ke Postman dan atur variabel `baseUrl` (default `http://127.0.0.1:3000/api`). Jalankan server menggunakan database pengujian terpisah, pastikan tidak ada sesi aktif, lalu jalankan collection melalui Collection Runner. Collection membuat, mengubah, dan menghapus data uji; sebagian data hasil sesi dan path dipertahankan untuk demonstrasi. Ringkasan hasil yang disertakan berasal dari pengujian pada 27 November 2026.
 
 ## Instalasi dan menjalankan server
 
