@@ -17,7 +17,7 @@ export function searchForm(label, query, resource, filters = {}) {
     <label for="search-query">${esc(label)}</label>
     <div class="toolbar">
       <div class="search-input-shell">
-        <input id="search-query" name="search" type="search" maxlength="150" value="${esc(query)}" placeholder="Ketik kata kunci" />
+        <input id="search-query" aria-label="${esc(label)}" name="search" type="search" maxlength="150" value="${esc(query)}" placeholder="Ketik kata kunci" />
         <button type="button" class="search-filter-toggle" popovertarget="search-filter-popup" aria-label="Buka filter dan pengurutan${Object.keys(filters).length ? ", filter aktif" : ""}" title="Filter dan pengurutan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${Object.keys(filters).length ? `<span class="filter-active-dot" aria-hidden="true"></span>` : ""}</button>
       </div>
       <button type="submit">Cari</button><button type="reset">Reset</button>
