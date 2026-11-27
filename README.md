@@ -77,7 +77,7 @@ Request body menggunakan JSON dan header `Content-Type: application/json`. Respo
 | HTTP Method | Endpoint | Fungsi |
 | --- | --- | --- |
 | POST | `/notes` | Membuat catatan manual |
-| GET | `/notes` | Menampilkan catatan; filter `tagId`, `untagged=true/false`, dan `understanding` |
+| GET | `/notes` | Menampilkan catatan; pencarian `search`; filter `tagId`, `untagged=true/false`, `understanding`, `from`, `to`, serta pengurutan `sort` |
 | GET | `/notes/:id` | Mengambil detail catatan |
 | PATCH | `/notes/:id` | Mengubah field catatan |
 | DELETE | `/notes/:id` | Menghapus catatan |
@@ -104,8 +104,8 @@ Tanggal catatan tidak boleh di masa depan. Status pemahaman: `belum_paham`, `per
 | GET | `/tags` | Menampilkan daftar folder/tag |
 | POST | `/tags` | Membuat folder dengan body `name` |
 | DELETE | `/tags/:id` | Menghapus folder mandiri; catatan dipertahankan tanpa tag |
-| GET | `/paths?type=personal` | Menampilkan path pribadi; tipe default adalah personal |
-| GET | `/paths?type=template` | Menampilkan template path bawaan |
+| GET | `/paths?type=personal` | Menampilkan path pribadi; mendukung `search`, `origin`, dan `sort`; tipe default adalah personal |
+| GET | `/paths?type=template` | Menampilkan template path bawaan; mendukung `search` |
 | GET | `/paths/:id` | Mengambil detail path dan langkahnya |
 | POST | `/paths` | Membuat path pribadi beserta folder otomatis |
 | POST | `/paths/:id/start` | Mengikuti template menjadi path pribadi |
@@ -120,7 +120,7 @@ Body path: `title`, `description` opsional, `deadline` opsional/null, dan `steps
 | HTTP Method | Endpoint | Fungsi |
 | --- | --- | --- |
 | POST | `/events` | Membuat jadwal atau tenggat mandiri |
-| GET | `/events` | Menampilkan event; filter opsional `month` dan `type` |
+| GET | `/events` | Menampilkan event; pencarian `search`; filter opsional `month`, `type`, `from`, `to`, serta pengurutan `sort` |
 | GET | `/events/:id` | Mengambil detail event |
 | PATCH | `/events/:id` | Mengubah event |
 | DELETE | `/events/:id` | Menghapus event |
@@ -144,3 +144,31 @@ Body event: `title`, `date`, `type` (`schedule` atau `deadline`), dan `descripti
 
 Sesi bebas menerima `title` dan `tagId` opsional; sesi path menerima `pathId` dan `stepId`. Hanya satu sesi aktif diperbolehkan. Jeda sesi sebelum finish; body finish berisi `content` opsional dan `understanding`. Durasi dihitung server. Heartbeat dikirim tiap lima menit; sesi yang kehilangan heartbeat lebih dari enam menit dijeda pada request berikutnya.
 
+
+## Pencarian
+
+Halaman Catatan, Learning Path, dan Jadwal menyediakan kolom pencarian dengan tombol Cari dan Reset. Pencarian tidak membedakan huruf besar/kecil, memakai kata kunci literal (bukan regex), dan dibatasi 150 karakter. Catatan mencari judul/isi, path mencari nama/deskripsi/judul langkah/target langkah, dan jadwal mencari judul/keterangan.
+
+Contoh: `GET /api/notes?search=express`, `GET /api/paths?type=personal&search=mongodb`, dan `GET /api/events?search=belajar&month=2026-11`. Search dapat digabungkan dengan filter yang tersedia. Kata kunci kosong menampilkan data tanpa batasan pencarian; hasil tidak ditemukan mengembalikan array kosong dengan status 200. Pada halaman Catatan utama, search mencakup semua folder; di dalam folder, search dibatasi ke folder tersebut.
+
+Collection Postman mencakup request search tambahan; ringkasan 27 November 2026 merekam pengujian sebelum fitur search ditambahkan.
+
+### Filter dan pengurutan
+
+Tekan ikon filter di dalam kolom pencarian untuk memilih filter dan urutan melalui popup, lalu tekan Terapkan. Titik kecil pada ikon menandakan ada filter atau urutan yang sedang diterapkan. Tombol Cari menjalankan kata kunci beserta filter yang dipilih. Reset mengembalikan semuanya ke kondisi awal; popup dapat ditutup dengan Tutup, Escape, atau klik di luar popup.
+
+| Halaman | Filter | Urutan |
+| --- | --- | --- |
+| Catatan | `understanding`, `from`, `to` (tanggal belajar) | `newest` (default), `oldest`, `title` |
+| Learning Path | `origin=custom` (buatan sendiri) atau `origin=builtin` (bawaan) | `newest` (default), `oldest`, `title` |
+| Jadwal & tenggat | `type=schedule/deadline`, `from`, `to` | `oldest` (tanggal terdekat, default), `newest` (terjauh), `title` |
+
+Rentang tanggal memakai `YYYY-MM-DD`, inklusif; tanggal awal setelah tanggal akhir ditolak dengan 400. Filter bulan event tetap dapat digabungkan dengan rentang tanggal. Parameter `type=personal` pada API path memilih koleksi path yang dijalani; ini mencakup path buatan sendiri dan salinan template yang diikuti. Gunakan `origin` untuk menyaring asalnya. Path dengan `sourceTemplateId` tetap ditampilkan sebagai **Path bawaan** setelah diikuti; path yang dibuat sendiri ditampilkan sebagai **Path pribadi**. `type=template` memilih katalog template yang dapat diikuti.
+
+Contoh filter gabungan dengan pengurutan:
+
+```http
+GET /api/notes?search=express&understanding=perlu_latihan&from=2026-11-01&to=2026-11-28&sort=oldest
+GET /api/paths?type=personal&origin=custom&sort=title
+GET /api/events?type=deadline&from=2026-11-28&sort=oldest
+```
