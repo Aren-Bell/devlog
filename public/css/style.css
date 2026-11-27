@@ -1269,3 +1269,18 @@ body.dark { --adjacent-date: #929db7; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+.dashboard-list {
+  padding-bottom: 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+}
+.dashboard-list::-webkit-scrollbar-button { display: none; height: 0; }
+@media (min-width: 1101px) {
+  .right-stack { align-self: stretch; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .right-stack > .panel { min-height: 0; display: flex; flex-direction: column; }
+  .right-stack .dashboard-list { flex: 1; min-height: 0; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .dashboard-list { -webkit-mask-image: none; mask-image: none; }
+}

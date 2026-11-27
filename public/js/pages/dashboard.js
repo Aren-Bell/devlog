@@ -45,10 +45,13 @@ export function dashboard() {
   const nearEnd = day(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 3));
   const recent = (note) => note.studyDate >= recentStart && note.studyDate <= today;
   const near = (event) => event.date <= nearEnd;
-  let notes = [...db.notes]
-      .sort((a, b) => Number(recent(b)) - Number(recent(a)) || b.studyDate.localeCompare(a.studyDate) || b.createdAt.localeCompare(a.createdAt)),
-    due = upcomingDeadlines().sort((a, b) => Number(near(b)) - Number(near(a)) || a.date.localeCompare(b.date)),
-    agenda = all.filter((e) => e.date === calendar.selected);
+  const recentNotes = db.notes.filter(recent);
+  const deadlines = upcomingDeadlines();
+  const nearDeadlines = deadlines.filter(near);
+  const notes = [...(recentNotes.length ? recentNotes : db.notes)]
+    .sort((a, b) => b.studyDate.localeCompare(a.studyDate) || b.createdAt.localeCompare(a.createdAt));
+  const due = nearDeadlines.length ? nearDeadlines : deadlines;
+  const agenda = all.filter((event) => event.date === calendar.selected);
   main.innerHTML =
     heading(
       "Sedikit lagi, lebih paham.",
