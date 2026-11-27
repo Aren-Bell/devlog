@@ -1,10 +1,23 @@
 # DevLog
 
-DevLog adalah aplikasi pencatatan belajar pribadi. Pengguna dapat menyimpan catatan manual, mengelompokkan catatan dalam folder/tag, mengikuti learning path, mencatat durasi belajar dengan stopwatch, serta mengatur jadwal dan tenggat. Data disimpan di MongoDB Atlas melalui REST API Express.
+DevLog adalah aplikasi pencatatan belajar pribadi. Pengguna dapat menyimpan catatan manual, mengelompokkan catatan dalam folder/tag, mengikuti learning path, mencatat durasi belajar dengan stopwatch, serta mengatur jadwal dan tenggat. Catatan, learning path, dan jadwal dapat dicari berdasarkan kata kunci serta difilter dan diurutkan. Data disimpan di MongoDB Atlas melalui REST API Express.
 
 **Akses aplikasi:** [DevLog di Vercel](https://devlog-delta-three.vercel.app/)
 
 UI dan backend tersedia pada alamat yang sama. Aplikasi versi ini belum memakai login; pengunjung mengakses data bersama.
+
+## Fitur aplikasi
+
+- Catatan belajar dengan folder/tag dan status pemahaman.
+- Learning path dengan langkah belajar, checklist, dan tenggat.
+- Stopwatch untuk mencatat durasi sesi belajar.
+- Kalender riwayat belajar, jadwal, dan tenggat.
+- Pencarian (search) pada catatan, learning path, dan jadwal.
+- Filter status pemahaman, asal path, jenis jadwal, dan rentang tanggal.
+- Pengurutan berdasarkan tanggal atau judul melalui ikon filter.
+- Tema terang dan gelap dengan animasi pergantian tema.
+
+Cara memakai pencarian dan parameter API tersedia di [Pencarian](#pencarian).
 
 ## Teknologi dan dependencies
 
