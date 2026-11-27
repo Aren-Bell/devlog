@@ -21,7 +21,29 @@
     changingTheme = true;
     try {
       if (document.startViewTransition) {
-        await document.startViewTransition(applyTheme).finished;
+        const rect = button.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const radius = Math.hypot(
+          Math.max(x, innerWidth - x),
+          Math.max(y, innerHeight - y),
+        );
+        const transition = document.startViewTransition(applyTheme);
+        await transition.ready;
+        await document.documentElement.animate(
+          {
+            clipPath: [
+              "circle(0px at " + x + "px " + y + "px)",
+              "circle(" + radius + "px at " + x + "px " + y + "px)",
+            ],
+          },
+          {
+            duration: 1000,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        ).finished;
+        await transition.finished;
       } else {
         const fadeOut = document.body.animate(
           [{ opacity: 1 }, { opacity: 0 }],
