@@ -43,7 +43,7 @@ export function notesPage(folder, query = "", results = null, filters = {}) {
       : folder
       ? /* HTML */ `<div class="toolbar folder-actions">
           <a href="#notes">‹ Semua folder</a
-          >${button("♜ Hapus folder", "delete-tag:" + folder, "plain-action danger")}
+          >${button("🗑 Hapus folder", "delete-tag:" + folder, "plain-action danger")}
         </div>`
       : /* HTML */ `<div class="section-head">
             <h2>Folder belajar</h2>
@@ -243,7 +243,7 @@ export function noteDetail(id) {
   if (!n) return;
   modal(
     /* HTML */ `<span class="tag">${esc(tagName(n.tagId))}</span>
-      <div class="note-detail-tools">${button("✎ Edit", "edit:" + n.id, "plain-action edit")}${button("♜ Hapus", "delete-note:" + n.id, "plain-action danger")}</div><h2 class="section-space">${esc(n.title)}</h2>
+      <div class="note-detail-tools">${button("✎ Edit", "edit:" + n.id, "plain-action edit")}${button("🗑 Hapus", "delete-note:" + n.id, "plain-action danger")}</div><h2 class="section-space">${esc(n.title)}</h2>
       <div class="meta">
         ${dateText(n.studyDate)} · ${duration(n.durationSeconds)} ·
         ${statusLabel[n.understanding]}
