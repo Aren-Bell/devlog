@@ -1362,3 +1362,9 @@ footer { margin-inline: var(--page-inset); }
 .plain-action.danger { color: var(--deadline); }
 .plain-action.edit { color: var(--accent); }
 .plain-action:hover { background: var(--soft); }
+
+.note-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 14px; }
+.note-detail-heading h2 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.note-detail-heading .note-detail-tools { flex-shrink: 0; margin: 0; gap: 0; }
+.note-detail-heading .plain-action { padding-inline: 8px; }
+@media (max-width: 400px) { .note-detail-heading { flex-wrap: wrap; } }

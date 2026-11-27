@@ -243,7 +243,7 @@ export function noteDetail(id) {
   if (!n) return;
   modal(
     /* HTML */ `<span class="tag">${esc(tagName(n.tagId))}</span>
-      <div class="note-detail-tools">${button("✎ Edit", "edit:" + n.id, "plain-action edit")}${button("🗑 Hapus", "delete-note:" + n.id, "plain-action danger")}</div><h2 class="section-space">${esc(n.title)}</h2>
+      <div class="note-detail-heading"><h2>${esc(n.title)}</h2><div class="note-detail-tools">${button("✎ Edit", "edit:" + n.id, "plain-action edit")}${button("🗑 Hapus", "delete-note:" + n.id, "plain-action danger")}</div></div>
       <div class="meta">
         ${dateText(n.studyDate)} · ${duration(n.durationSeconds)} ·
         ${statusLabel[n.understanding]}
