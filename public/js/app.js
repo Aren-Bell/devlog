@@ -8,27 +8,35 @@ import { render } from "./router.js";
 const loadingMain = document.querySelector("#main");
 
 function loadingSkeleton() {
-  const card = `<div class="panel skeleton-card"><div class="skeleton-bar skeleton-short"></div><div class="skeleton-bar"></div><div class="skeleton-bar skeleton-medium"></div></div>`;
-  const route = location.hash.slice(1).split("/")[0] || "dashboard";
-  const content = route === "dashboard"
-    ? `<div class="dashboard-grid"><div class="panel"><div class="skeleton-bar skeleton-medium"></div><div class="skeleton-calendar">${Array(42).fill('<span class="skeleton-day"></span>').join("")}</div>${card}</div><div class="right-stack">${card}${card}</div></div>`
-    : `<div class="skeleton-bar skeleton-search"></div><div class="cards">${card.repeat(6)}</div>`;
+  render();
+  loadingMain.classList.add("is-loading");
   loadingMain.setAttribute("aria-busy", "true");
-  loadingMain.innerHTML = `<div class="loading-status" role="status">Memuat halaman…</div><div class="loading-skeleton" aria-hidden="true">${content}</div>`;
+  loadingMain.setAttribute("inert", "");
+  document.querySelector("#floating-actions").setAttribute("inert", "");
 }
 
 function start() {
+  if (apiEnabled) window.removeEventListener("hashchange", loadingSkeleton);
+  loadingMain.classList.remove("is-loading");
   loadingMain.removeAttribute("aria-busy");
+  loadingMain.removeAttribute("inert");
+  document.querySelector("#floating-actions").removeAttribute("inert");
   registerActions();
   registerForms();
   initializeRuntime();
   render();
 }
 if (apiEnabled) {
+  window.addEventListener("hashchange", loadingSkeleton);
   loadingSkeleton();
   refreshState()
     .then(start)
     .catch((error) => {
+      window.removeEventListener("hashchange", loadingSkeleton);
+      loadingMain.classList.remove("is-loading");
+      loadingMain.removeAttribute("inert");
+      document.querySelector("#floating-actions").replaceChildren();
+      document.querySelector("#floating-actions").removeAttribute("inert");
       loadingMain.removeAttribute("aria-busy");
       document.querySelector("#main").textContent =
         "Gagal memuat data: " +
