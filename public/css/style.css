@@ -1368,3 +1368,15 @@ footer { margin-inline: var(--page-inset); }
 .note-detail-heading .note-detail-tools { flex-shrink: 0; margin: 0; gap: 0; }
 .note-detail-heading .plain-action { padding-inline: 8px; }
 @media (max-width: 400px) { .note-detail-heading { flex-wrap: wrap; } }
+
+.loading-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skeleton-bar, .skeleton-day { background: var(--soft); border-radius: 8px; animation: skeleton-pulse 1.5s ease-in-out infinite alternate; }
+.skeleton-bar { height: 16px; width: 100%; margin-bottom: 18px; }
+.skeleton-short { width: 35%; height: 22px; }
+.skeleton-medium { width: 65%; }
+.skeleton-card { min-height: 200px; }
+.skeleton-search { height: 50px; margin-bottom: 28px; }
+.skeleton-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin: 30px 0; }
+.skeleton-day { height: 42px; }
+@keyframes skeleton-pulse { from { opacity: 0.45; } to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-bar, .skeleton-day { animation: none; } }
